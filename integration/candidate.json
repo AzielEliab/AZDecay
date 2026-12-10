@@ -1,0 +1,10 @@
+{
+  "slug": "azdecay",
+  "name": "AZDecay",
+  "status": "not_registered",
+  "op": "assess-review",
+  "mode": "read_only_preview",
+  "source": "review_required",
+  "worker": null,
+  "suggested_bucket": "plain"
+}

@@ -1,0 +1,8 @@
+{
+  "assetId": "asset-1",
+  "now": 110,
+  "lastChecked": 100,
+  "maxAge": 30,
+  "copies": 2,
+  "minCopies": 2
+}
