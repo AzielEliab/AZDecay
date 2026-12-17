@@ -13,6 +13,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "preview": "node cli.mjs"
+    "preview": "node cli.mjs",
+    "pack": "node workers/download-tracker/scripts/pack-archive.mjs"
   }
 }
