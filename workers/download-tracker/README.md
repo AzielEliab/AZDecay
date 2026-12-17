@@ -14,7 +14,7 @@ The header image is the rose-star brand mark at `public/sigil.png`. It is a visu
 
 ## Count
 
-KV binding `DOWNLOADS`. Create a new namespace titled `AZDECAY_DOWNLOADS` and replace the all-zero placeholder id in `wrangler.toml` before deploy. Do not reuse another product's namespace. The placeholder is not a real namespace. Deploy with that id fails closed. This repository does not provision KV.
+KV binding `DOWNLOADS` is the live namespace titled `AZDECAY_DOWNLOADS` (`f0ae6424476746be903ee6ce08996362`). Do not reuse another product's namespace. This repository does not provision KV.
 
 Key layout: `azdecay|owner|repo|branch|fork`.
 
