@@ -322,14 +322,14 @@ describe("AZDecay download tracker", () => {
     assert.equal(stats.views, stats.views_human + stats.views_bot);
   });
 
-  it("keeps the KV id as the all-zero placeholder", () => {
+  it("binds DOWNLOADS to the live AZDECAY_DOWNLOADS namespace", () => {
     const toml = readFileSync(new URL("../workers/download-tracker/wrangler.toml", import.meta.url), "utf8");
     assert.match(toml, /name = "azdecay-download-tracker"/);
     assert.match(toml, /workers_dev = true/);
     assert.match(toml, /account_id = "ac575a9b822bea2bed97d0ab73aed238"/);
-    assert.match(toml, /binding = "DOWNLOADS"\nid = "00000000000000000000000000000000"/);
-    assert.equal((toml.match(/id = "00000000000000000000000000000000"/g) || []).length, 1);
-    assert.doesNotMatch(toml, /(^|\n)id = "(?!0{32}")[0-9a-f]{32}"/);
+    assert.match(toml, /binding = "DOWNLOADS"\nid = "f0ae6424476746be903ee6ce08996362"/);
+    assert.equal((toml.match(/id = "f0ae6424476746be903ee6ce08996362"/g) || []).length, 1);
+    assert.doesNotMatch(toml, /(^|\n)id = "0{32}"/);
     assert.match(toml, /AZDECAY_DOWNLOADS/);
   });
 
