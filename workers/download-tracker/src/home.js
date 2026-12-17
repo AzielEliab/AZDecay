@@ -13,6 +13,7 @@ export const GITHUB_REPO = "https://github.com/AzielEliab/AZDecay";
 export const DEFAULT_ASSET = "azdecay-0.1.0.tar.gz";
 export const DESCRIPTION =
   "Flag a preservation review based on age or a low copy count. Advisory preview. Not a replica and not a receipt.";
+export const PERSON_ID = "https://www.azieleliab.com/#aziel";
 
 /** Hashtag-tagged parts of this Worker UI. Ids are the URL fragments. */
 export const PARTS = Object.freeze([
@@ -52,6 +53,44 @@ const CATALOG = "https://aziel-runtime.vibelock.workers.dev/";
 const HOW_TO_CITE =
   "Eliab, Aziel. (2026). AZDecay 0.1.0 [Software]. Apache-2.0. https://github.com/AzielEliab/AZDecay";
 
+export const ABOUT_AZIEL = Object.freeze({
+  person_id: PERSON_ID,
+  identity: AUTHOR,
+  public_identity: "The public identity is the published work.",
+  goals: [
+    "Understand the work, not the person.",
+    "Build receipt-first, local-first software and public MASTER records.",
+    "Keep looking. A finished object is an excuse to stop.",
+  ],
+  philosophy: [
+    "Knowing is collection. A face, a timeline, a tone you could imitate. Understanding is subtraction. Take the man away and see whether anything is still true.",
+    "A self is a weather system. It passes. Work is what does not require the weather to continue existing. If you need my presence to feel the meaning, you have not found the meaning. You have found company.",
+    "I am not withholding a life. I am refusing to let a life become the proof.",
+  ],
+  mission: [
+    "You don't get to know me. You get to understand the work.",
+    "I do not want disciples. Disciples end the question in my favor. I want the question to outlive the favor. What cannot survive disagreement was never knowledge. It was allegiance.",
+    "If the work holds, the name was only a handle on the door.",
+  ],
+  status: [
+    "Living publisher of Aziel Runtime, Aziel Digital Library, GodLock (product), and He Didn't Jump.",
+    "Person @id is locked at https://www.azieleliab.com/#aziel.",
+    "Residual uncertainty stays. Do not flatten GodLock scores into certainty.",
+  ],
+  not: [
+    "Not a biography.",
+    "Not a legal name, home, employer, family, or court matter.",
+    "GodLock is a product name, not this Person.",
+  ],
+});
+
+const ABOUT_SOURCES = Object.freeze([
+  "https://www.azieleliab.com/about",
+  "https://www.azieleliab.com/llms.txt",
+  "https://www.azieleliab.com/person.jsonld",
+  "https://www.azieleliab.com/who-is-aziel-eliab.txt",
+]);
+
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
@@ -86,6 +125,7 @@ function css() {
     .dl { display: inline-block; margin: 1rem 0; padding: 0.75rem 1.2rem; background: ${d.btnBg}; color: ${d.btnInk}; text-decoration: none; border-radius: 0.4rem; font-weight: 700; }
     .section { margin-top: 2rem; padding: 1rem 1.1rem; background: ${d.card}; border: 1px solid ${d.line}; border-radius: 0.6rem; }
     .quiet, .os { color: ${d.muted}; }
+    .hashtag { font-weight: 600; letter-spacing: 0.01em; }
     .skip { position: absolute; left: -999px; }
     .skip:focus { left: 1rem; top: 1rem; background: ${d.btnBg}; color: ${d.btnInk}; padding: 0.4rem 0.6rem; }
     a:focus-visible, .dl:focus-visible { outline: 3px solid ${d.focus}; outline-offset: 3px; }
@@ -217,6 +257,29 @@ function tagNav() {
   return PARTS.map((part) => `<a href="#${part.id}">${escapeHtml(part.tag)}</a>`).join("");
 }
 
+function listHtml(items) {
+  return items.map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+}
+
+function aboutAzielHtml() {
+  return `<section class="section about-aziel" id="about-aziel" aria-labelledby="about-aziel-heading">
+        <h2 id="about-aziel-heading">About Aziel <span class="hashtag">#about-aziel</span></h2>
+        <p>${escapeHtml(ABOUT_AZIEL.mission[0])} ${escapeHtml(ABOUT_AZIEL.public_identity)}</p>
+        <p>Person <a href="${PERSON_ID}">@id</a> ${PERSON_ID}. Identity ${escapeHtml(ABOUT_AZIEL.identity)} only. GodLock is a product name.</p>
+        <h3>Goals</h3>
+        <ul>${listHtml(ABOUT_AZIEL.goals)}</ul>
+        <h3>Philosophy</h3>
+        <ul>${listHtml(ABOUT_AZIEL.philosophy)}</ul>
+        <h3>Mission</h3>
+        <ul>${listHtml(ABOUT_AZIEL.mission)}</ul>
+        <h3>Status</h3>
+        <ul>${listHtml(ABOUT_AZIEL.status)}</ul>
+        <h3>Not this</h3>
+        <ul>${listHtml(ABOUT_AZIEL.not)}</ul>
+        <p class="quiet">Published machine / Person surfaces only: ${ABOUT_SOURCES.map((u) => `<a href="${escapeHtml(u)}">${escapeHtml(u.replace("https://www.azieleliab.com/", "/"))}</a>`).join(" · ")}.</p>
+      </section>`;
+}
+
 export function renderHome(stats) {
   const downloads = Number(stats.downloads != null ? stats.downloads : stats.total) || 0;
   const views = Number(stats.views) || 0;
@@ -275,12 +338,7 @@ export function renderHome(stats) {
           <ul>${breakdownList(stats)}</ul>
         </details>
       </section>
-      <section class="section" id="about-aziel" aria-labelledby="about-heading">
-        <h2 id="about-heading">About Aziel</h2>
-        <p><a href="#about-aziel">#about-aziel</a></p>
-        <p>AZDecay is software by ${AUTHOR}. The public name on this page is ${AUTHOR} only. Apache-2.0. Forks are always allowed.</p>
-        <p><a href="${GITHUB_REPO}">GitHub</a> · <a href="https://github.com/AzielEliab">AzielEliab</a></p>
-      </section>
+      ${aboutAzielHtml()}
     </main>
     <footer>
       <p>Apache-2.0 · forks always allowed · ${AUTHOR} · AZDecay ${VERSION}</p>

@@ -272,6 +272,11 @@ describe("AZDecay download tracker", () => {
     assert.match(html, /:focus-visible/);
     assert.match(html, /About Aziel/);
     assert.match(html, /id="about-aziel"/);
+    const about = html.slice(html.indexOf('id="about-aziel"'));
+    assert.match(about, /<a href="https:\/\/www\.azieleliab\.com\/#aziel">@id<\/a> https:\/\/www\.azieleliab\.com\/#aziel/);
+    assert.match(about, /Identity Aziel Eliab only/);
+    assert.doesNotMatch(about, /AZDecay is software by/);
+    assert.doesNotMatch(html, /Everblooming/);
     assert.match(html, /verification_due/);
     assert.match(html, /too_few_copies/);
     assert.match(html, /0\.1\.0/);
